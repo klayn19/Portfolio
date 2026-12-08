@@ -105,7 +105,7 @@ class PortfolioController extends Controller
                 'long_description' => 'A responsive web application built with PHP, Bootstrap, and MySQL featuring a stylized user interface. Includes account registration, credential validation, session handling, and access to curated music playlists with smooth navigation.',
                 'image'       => 'images/projects/Playlist.png',
                 'tags'        => ['HTML5/CSS3', 'JavaScript'],
-                'live_url'    => 'https://klayn19.github.io/playlist/',
+                'live_url'    => 'https://playlist.ifree.page/klaynplaylist.html',
                 'github_url'  => 'https://github.com/klayn19/playlist',
                 'featured'    => true,
             ],
