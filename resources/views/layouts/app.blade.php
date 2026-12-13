@@ -11,7 +11,7 @@
     {{-- ========================================================================= --}}
     <title>{{ $profile['name'] ?? 'Alex Williams' }} - Portfolio</title>
     <meta name="description" content="Portfolio of {{ $profile['name'] ?? 'Alex Williams' }} - Full-stack developer showcasing modern web projects, architecture, and skills.">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/avatar.svg') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Google Fonts (Plus Jakarta Sans & Inter for clean, modern typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,6 @@
 
         /* Subtle animated background floating shapes */
         .hero-pattern {
-            background-image: url('{{ asset("images/bg-pattern.svg") }}');
             background-repeat: no-repeat;
             background-position: center top;
             background-size: 100% auto;

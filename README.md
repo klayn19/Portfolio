@@ -68,3 +68,38 @@ php artisan test
 ```
 
 All feature and unit tests are configured to verify that the portfolio layout renders correctly and the contact form validation functions properly.
+
+---
+
+## 🌐 Publish as a Static Site on Render
+
+The portfolio homepage can be exported to static HTML. The Laravel application and its `/contact` POST handler will not run on a static host; the email link on the page continues to work.
+
+1. Install the PHP and JavaScript dependencies:
+
+   ```bash
+   composer install
+   npm ci
+   ```
+
+2. Set the Render URL and a relative asset URL in `.env`. Replace the example URL if Render assigns a different one:
+
+   ```env
+   APP_URL=https://portfolio-kuju.onrender.com
+   ASSET_URL=.
+   ```
+
+3. Build the frontend and export the page:
+
+   ```bash
+   npm run build
+   php artisan export
+   ```
+
+   The exporter writes `dist/index.html` and copies files from `public/` (including built Vite assets and images). Its settings are in `config/export.php`. Preview `dist/index.html` locally before publishing.
+
+4. Commit and push the generated `dist/` folder along with your source changes. It is intentionally not ignored by Git.
+
+5. In Render, create a **Static Site** from `klayn19/Portfolio`, use an empty build command, and set the publish directory to `dist`. The repository's `render.yaml` contains these static-site settings. If you already have a Laravel web service on Render, create a separate Static Site for this deployment.
+
+For later updates, rebuild with `npm run build` and `php artisan export`, then commit and push `dist/`. Render redeploys the static files automatically.
